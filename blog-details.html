@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Blog Details</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/public/css/blogs.css">
+</head>
+<body>
+  <main class="container" style="padding:40px; margin-top: 70px;">
+    <div id="post-root">Loading...</div>
+  </main>
+
+  <!-- Marked (Markdown -> HTML) -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- DOMPurify (sanitize HTML) -->
+  <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+
+<script>
+async function loadPost() {
+  const params = new URLSearchParams(window.location.search);
+  const slug = params.get('slug');
+  if (!slug) {
+    document.getElementById('post-root').innerHTML = '<h2>No post specified.</h2>';
+    return;
+  }
+
+  try {
+    // ✅ Fetch from the API directly
+    const res = await fetch(`/api/posts/${encodeURIComponent(slug)}`);
+    if (!res.ok) throw new Error('Post not found');
+    const post = await res.json();
+
+    // Convert markdown to HTML
+    const html = marked.parse(post.content);
+    const clean = DOMPurify.sanitize(html);
+
+    document.getElementById('post-root').innerHTML = `
+      <article class="post-article">
+        <h1>${post.title}</h1>
+        <p><em>${post.date}</em></p>
+        <img src="${post.image}" style="max-width:100%;margin-bottom:20px;">
+        ${clean}
+      </article>
+    `;
+    document.title = post.title;
+  } catch (err) {
+    console.error(err);
+    document.getElementById('post-root').innerHTML = '<h2>Error loading post.</h2>';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', loadPost);
+</script>
+
+</body>
+</html>
