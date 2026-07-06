@@ -1,93 +1,98 @@
-# Final-office-web
- A modern, responsive company website built with HTML, CSS, JavaScript, and Node.js (Express.js). This website showcases the company's services, portfolio, team members, and hiring opportunities, providing an engaging experience for visitors and potential clients.
+# Custom Coding Web
 
+Custom Coding Web is a responsive business website built with HTML, CSS, JavaScript, and Node.js. It showcases the company’s services, portfolio, team, contact information, and a blog section powered by Markdown posts.
 
-🚀 Features
-✅ Homepage – A professional landing page with a company introduction.
-✅ Services Section – Detailed information about the company's services.
-✅ Portfolio Section – Showcases completed projects and case studies.
-✅ Meet the Team – Introduces key team members with photos and roles.
-✅ Careers / Open to Work – Lists job openings and collaboration opportunities.
-✅ Contact Form – Allows visitors to send inquiries via email or backend form submission.
-✅ Responsive Design – Optimized for desktops, tablets, and mobile devices.
+## What this project includes
 
-🛠️ Tech Stack
-Technology	Purpose
-HTML5, CSS3, JavaScript	Frontend development
-Node.js, Express.js	Backend server & routing
-Bootstrap / Tailwind (if used)	Responsive design
-Nodemailer (if used)	Contact form email handling
-MongoDB / MySQL (if used)	Database for storing inquiries
-📂 Project Structure
-bash
-Copy
-Edit
-/project-root
-│── /public
-│   ├── css/           # Stylesheets
-│   ├── js/            # JavaScript files
-│   ├── images/        # Company images & assets
-│── /views
-│   ├── index.html     # Homepage
-│   ├── about.html     # About Us page
-│   ├── services.html  # Services page
-│   ├── contact.html   # Contact page
-│── /routes
-│   ├── contact.js     # Handles form submissions
-│── server.js          # Express server setup
-│── package.json       # Project dependencies
-│── README.md          # Documentation
-📌 Installation & Setup
-1️⃣ Clone the Repository
+- A modern homepage with service highlights
+- Dedicated pages for About, Portfolio, Team, and Contact
+- Service-focused pages for data entry, data extraction, lead generation, influencer research, internet research, Python scraping, and WordPress website services
+- A blog section using Markdown files stored in the project
+- A simple Express server to serve the site locally and expose blog APIs
 
-bash
-Copy
-Edit
-git clone https://github.com/No-One56/Final-office-web.git
-cd your-repo-name
-2️⃣ Install Dependencies
+## Tech stack
 
-bash
-Copy
-Edit
+- Frontend: HTML, CSS, JavaScript
+- Backend: Node.js, Express.js
+- Content handling: gray-matter
+- Other packages: dotenv, cors, multer, bcryptjs, jsonwebtoken, mysql2
+
+## Project structure
+
+```text
+Custom Coding Web/
+├── app.js                # Express server and API routes
+├── package.json          # Dependencies and scripts
+├── index.html            # Homepage
+├── about.html            # About page
+├── portfolio.html        # Portfolio page
+├── team.html             # Team page
+├── contact.html          # Contact page
+├── public/
+│   ├── css/              # Stylesheets
+│   ├── js/               # Frontend JavaScript
+│   ├── imgs/             # Images and assets
+│   ├── posts/            # Blog posts in Markdown format
+│   └── uploads/          # Uploads folder
+└── README.md             # Project documentation
+```
+
+## Prerequisites
+
+Make sure you have the following installed:
+
+- Node.js 18 or higher
+- npm 9 or higher
+
+## How to run the project
+
+1. Open the project folder in your terminal.
+2. Install dependencies:
+
+```bash
 npm install
-3️⃣ Start the Server
+```
 
-bash
-Copy
-Edit
+3. Start the server:
+
+```bash
 npm start
-4️⃣ View the Website
-Open your browser and go to:
+```
 
-bash
-Copy
-Edit
-http://localhost:3000
-🔧 Customization
-Update the company logo and images in the /public/images folder.
-Modify services and team details in the views folder (services.html, about.html).
-Adjust styles in /public/css/style.css to match branding.
-✉️ Contact Form Handling (Example Route in Express.js)
-js
-Copy
-Edit
-const express = require("express");
-const router = express.Router();
+4. Open your browser and visit:
 
-router.post("/contact", (req, res) => {
-    const { name, email, message } = req.body;
-    console.log(`New inquiry from ${name} (${email}): ${message}`);
-    res.status(200).send("Message received!");
-});
+```text
+http://localhost:3001
+```
 
-module.exports = router;
+## Available pages
 
-Homepage	Services Page	Contact Page
-📄 License
-This project is open-source. Feel free to modify and use it for personal or commercial purposes.
+Once the server is running, these pages will be available:
 
-📞 Contact
-📧 Email: sallalzahid51@gmail.com
-🌐 Website: infonavigators.com
-📍 Location: Rahim Yar Khan, Pakistan
+- Home: http://localhost:3001/
+- About: http://localhost:3001/about
+- Portfolio: http://localhost:3001/portfolio
+- Team: http://localhost:3001/team
+- Contact: http://localhost:3001/contact
+
+## Blog API
+
+The website also includes simple blog endpoints:
+
+- Get all posts: http://localhost:3001/api/posts
+- Get one post by slug: http://localhost:3001/api/posts/post-1
+
+## How to update content
+
+- Edit the main pages in the root HTML files
+- Change styling in the CSS files inside public/css
+- Add new blog posts by creating Markdown files inside public/posts
+
+## Notes
+
+- The site is currently served locally through the Express server in app.js
+- If you want to change the port, set a PORT environment variable before starting the app
+
+## Contact
+
+If you want to customize or extend this project, update the existing HTML, CSS, and Markdown files directly.
